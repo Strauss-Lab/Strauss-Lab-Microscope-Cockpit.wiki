@@ -44,11 +44,11 @@ Python Microscope uses the Pyro4 package, which implies that all devices are con
 ### Our Device Setup
 By the end of September 2024, our setup includes the following devices:
 
-**NI FPGA**: The core of our control system, managing various devices.
-**FPGA Angle**: Controls the angles of specific components within the setup.
-**FPGA Attenuator**: Manages signal attenuation within the system.
-**Cobolt Skyra**: A versatile laser system used for various imaging purposes.
-**PCO Panda Camera**: A high-resolution camera for capturing detailed images.
+* **NI FPGA**: The core of our control system, managing various devices.
+* **FPGA Angle**: Controls the angles of specific components within the setup.
+* **FPGA Attenuator**: Manages signal attenuation within the system.
+* **Cobolt Skyra**: A versatile laser system used for various imaging purposes.
+* **PCO Panda Camera**: A high-resolution camera for capturing detailed images.
 
 Ensuring these devices are properly configured in the depot.conf file is crucial for the successful operation of the Microscope Cockpit software. This setup allows for a flexible and powerful control system tailored to our specific needs.
 
