@@ -2,9 +2,11 @@
 Welcome to the Strauss Lab Cockpit Pilot Wiki! This wiki aims to provide new CryoSIM control system developers at Strauss Lab with a comprehensive guide, ensuring a smooth transition of knowledge and work completed over the year 2023-2024.
 
 # Preface
-The purpose of this wiki is twofold:
-1. Jumpstart Understanding: To equip new developers with the foundational knowledge needed to effectively work with the CryoSIM control system.
-2. Smooth Transition: To facilitate a seamless handover of work done during the 2023-2024 period to new developers, ensuring continuity and progress.
+The purpose of this wiki is threefold:
+
+1. **Jumpstart Understanding**: To equip new developers with the foundational knowledge needed to effectively work with the CryoSIM control system.
+2. **Smooth Transition**: To facilitate a seamless handover of work done during the 2023-2024 period to new developers, ensuring continuity and progress.
+3. **Reminder for Known Issues and Improvements**: To document known issues and potential areas for improvement, helping developers to address and enhance the system moving forward.
 
 # Achievements of 2023-2024
 ### Designing the CryoSIM Software Control System
