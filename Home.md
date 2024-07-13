@@ -6,8 +6,7 @@ The purpose of this wiki is twofold:
 1. Jumpstart Understanding: To equip new developers with the foundational knowledge needed to effectively work with the CryoSIM control system.
 2. Smooth Transition: To facilitate a seamless handover of work done during the 2023-2024 period to new developers, ensuring continuity and progress.
 
-# Overview
-## Achievements of 2023-2024
+# Achievements of 2023-2024
 ### Designing the CryoSIM Software Control System
 Over the past year, we have developed a CryoSIM software control system tailored to the specific needs of Strauss Lab. This system is built on LabVIEW and leverages the powerful FPGA chassis NI cRIO-9048 along with two of its analog input/output modules. This setup provides a robust and flexible foundation for controlling various aspects of the CryoSIM.
 
