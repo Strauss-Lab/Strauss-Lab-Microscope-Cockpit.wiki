@@ -23,35 +23,6 @@ From the ground up, we have constructed a prototype CryoSIM optical setup. This 
 
 By detailing these accomplishments, this wiki serves as a valuable resource for new developers, providing them with the knowledge and insights needed to continue and build upon our work.
 
-# Overview: General Control System Setup
-This section provides a brief walkthrough of the general control system setup:
-
-Before diving into developing new components for the control system, it is highly recommended to read through the official documentation of Microscope Cockpit and Python Microscope. Gaining a rough understanding of what each package does will be beneficial.
-
-### Key Python Packages
-There are two essential Python packages used for software control:
-
-**Microscope Cockpit**: This package provides the graphical user interface (GUI) for the control system.
-**Python Microscope**: This package is responsible for controlling the microscope devices.
-Device Configuration
-A set of devices must be added to the depot.conf file in Microscope Cockpit. This file contains all the microscope devices that the user wishes to include in their “device depot,” essentially their microscope setup. The depot.conf file includes device names, types, and all the related data fields required to properly configure the device on the cockpit side.
-
-Devices can belong to either a Cockpit device or a Python Microscope device. Before launching the Cockpit software, the user must ensure that both types of devices are correctly configured. This means the necessary data fields must be present and accurate in depot.conf to allow the Cockpit software to adaptively generate the GUI.
-
-### Network Configuration
-Python Microscope uses the Pyro4 package, which implies that all devices are configured to be on the local network and are controlled remotely.
-
-### Our Device Setup
-By the end of September 2024, our setup includes the following devices:
-
-* **NI FPGA**: The core of our control system, managing various devices.
-* **FPGA Angle**: Controls the angles of specific components within the setup.
-* **FPGA Attenuator**: Manages signal attenuation within the system.
-* **Cobolt Skyra**: A versatile laser system used for various imaging purposes.
-* **PCO Panda Camera**: A high-resolution camera for capturing detailed images.
-
-Ensuring these devices are properly configured in the depot.conf file is crucial for the successful operation of the Microscope Cockpit software. This setup allows for a flexible and powerful control system tailored to our specific needs.
-
 
 
 
