@@ -9,12 +9,12 @@ The control system primarily hinges on two pivotal Python packages:
 * [Python Microscope](https://python-microscope.org/): Serving as the backbone for device control, this library interfaces directly with the microscope hardware, enabling precise command execution and device management.
 
 ## Device Configuration Protocol
-Configuring your microscopy system begins with the proper setup of the depot.conf file, which resides within the Microscope Cockpit environment. This configuration file acts as a registry for all devices in the microscope assembly, specifying device names, types, and essential parameters needed for proper integration and functionality.
+Configuring your microscopy system begins with the proper setup of the `depot.conf` file, which resides within the Microscope Cockpit environment. This configuration file acts as a registry for all devices in the microscope assembly, specifying device names, types, and essential parameters needed for proper integration and functionality.
 
 ### Categories of Devices:
 Cockpit Device: Directly manipulated via the Cockpit interface.
 Python Microscope Device: Controlled programmatically through scripts and commands within the Python environment.
-It is crucial that each device listed in the _depot.conf_ is meticulously detailed to ensure that the Cockpit software can accurately render the GUI elements corresponding to each device's control options.
+It is crucial that each device listed in the `depot.conf` is meticulously detailed to ensure that the Cockpit software can accurately render the GUI elements corresponding to each device's control options.
 
 ### Network Configuration Essentials
 The integration of devices over a network is managed via the Pyro4 library, which enables remote procedure calls over a local network setup. This configuration is vital for laboratories with distributed control systems or those requiring remote access capabilities.
