@@ -25,7 +25,7 @@ The following devices constitute our current laboratory setup, each serving a sp
 * NI FPGA: Acts as the central processing unit for the control system, orchestrating the operation of various peripheral devices.
 * FPGA Angle: Regulates the angular positioning of optical components, crucial for precision imaging.
 * FPGA Attenuator: Controls the intensity of signals, pivotal for maintaining optimal imaging conditions.
-* Skyra: A multi-wavelength laser system adaptable for a range of imaging applications, known for its stability and versatility.
+* Cobolt Skyra: A multi-wavelength laser system adaptable for a range of imaging applications, known for its stability and versatility.
 * PCO Panda Camera: Captures high-resolution images, essential for detailed analysis and research documentation.
 * ASI Stage: A three-axis positioning stage that accurately manipulates the sample under observation, crucial for fine-scale imaging.
 
