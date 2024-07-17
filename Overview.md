@@ -11,9 +11,9 @@ The control system primarily hinges on two pivotal Python packages:
 ## Device Configuration Protocol
 Configuring your microscopy system begins with the proper setup of the `depot.conf` file, which resides within the Microscope Cockpit environment. This configuration file acts as a registry for all devices in the microscope assembly, specifying device names, types, and essential parameters needed for proper integration and functionality.
 
-### Categories of Devices:
-Cockpit Device: Directly manipulated via the Cockpit interface.
-Python Microscope Device: Controlled programmatically through scripts and commands within the Python environment.
+### Categories of Devices
+* **Cockpit Device**: Directly manipulated via the Cockpit interface.
+* **Python Microscope Device**: Controlled programmatically through scripts and commands within the Python environment.
 It is crucial that each device listed in the `depot.conf` is meticulously detailed to ensure that the Cockpit software can accurately render the GUI elements corresponding to each device's control options.
 
 ### Network Configuration Essentials
