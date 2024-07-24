@@ -48,6 +48,43 @@ The NI cRIO 9048 is configured to receive its IP address through an Ethernet con
 
 ## Real-Time Monitoring and Control
 
-The `9048_main.vi` continuously polls the state of each line, transmitting this data back to the cockpit software via UDP. This ensures the GUI reflects the real-time status of each component accurately. The analogue modules are controlled through the FPGA target VI, which utilizes a suite of subVIs for direct voltage controls and predefined voltage settings. These components work together to ensure that the system's operations are both reliable and highly responsive to user inputs.
+The `9048_main.vi` continuously polls the state of each line, transmitting this data back to the cockpit software via UDP. This ensures the GUI reflects the real-time status of each component accurately. The analogue modules are controlled through the FPGA target VI, which utilizes a suite of subVIs for direct voltage controls and predefined voltage settings. These components work together to ensure that the system's operations are both reliable and highly responsive to user inputs. The following sections aim to explain what each loop and section does, in a fairly detailed fashion.
 
-By integrating these elements, the LabVIEW setup in the cyroSIM system not only enhances operational efficiency but also ensures a high degree of precision in scientific experimentation.
+## TCP Communication: Receiving and Acknowledging Commands 
+
+A TCP connection is established within a dedicated TCP loop. The process begins by creating a TCP listener which awaits incoming connections on a specific 'send port'. This 'send port' must match the configuration specified in `depot.conf` to ensure consistency across the network communication setup. The listener remains active, reading from the socket until it detects a CRLF (Carriage Return Line Feed), indicating the end of a command message. Commands are transmitted as JSON strings from the cockpit software. These strings are then unflattened and decoded to parse out three critical fields: 
+* **Command**: Specifies the operation to be executed. 
+* **Message Length**: The size of each message that follows in bits. 
+* **Number of Messages**: The total number of messages to be processed in sequence. 
+
+Based on the 'command' field extracted from the JSON string, the TCP loop employs a case structure to determine the appropriate action:
+* **Buffered Reading**: For commands indicating multiple messages, the loop enters a for-loop, iterating 'number of messages' times. Each iteration reads 'message length' bits from the socket, ensuring all data following the JSON string is consumed correctly. This process prepares the system to accurately decode subsequent commands. 
+* **Operational Execution**: For commands related to device control, the relevant bits are decoded to execute operations such as setting digital/analogue values or reinitializing systems.
+* **Non-implemented Commands**: Commands not yet supported are acknowledged but do not trigger any system changes. 
+
+If a malformed JSON string is detected (e.g., incorrect format, missing fields), the TCP listener will:
+* **Cancel the Malformed JSON Error**: This prevents the system from pausing or logging an unnecessary error, maintaining operational continuity. 
+* **Exit the Listening Loop**: Concluding that the connection has likely been aborted by the cockpit software, the system will cease current operations and revert to a state ready to accept a new connection. 
+
+### Command 100: sendDigitals
+
+### Command 200-206: sendAnalogues
+
+### Command 301: abort
+
+### Command 302-303: reInit and reInitHost
+
+### Command 304: reInitFPGA
+
+### Command 405: updateNrReps
+
+### Command 406: sendStartStopIndexes
+
+### Command 407: initProfile
+
+### Command 408: triggerExperiment
+
+### Command 409: flushFIFOs
+
+### Command 410-411: writeDigitals and writeAnalogue
+
