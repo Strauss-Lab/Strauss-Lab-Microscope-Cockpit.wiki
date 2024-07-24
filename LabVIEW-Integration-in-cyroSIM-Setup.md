@@ -71,7 +71,28 @@ If a malformed JSON string is detected (e.g., incorrect format, missing fields),
 ![9048__maind2](https://github.com/user-attachments/assets/e6beedde-1e84-440e-a8ea-9fb5e19a6450)
 
 Action.ctl
-![image](https://github.com/user-attachments/assets/2e4c28fa-9ed4-4d5a-b5c3-622271303eca)
+
+![image](https://github.com/user-attachments/assets/aa09e2af-ba62-496f-9c2d-75e1bb79b4fe)
+
+The `sendDigitals` command is initiated by the cockpit software to manage the transfer of digital action tables, which coordinate the control of digital outputs such as laser toggles. Each entry in the action table consists of a timestamp and a corresponding value, as previously described. 
+
+**Data Representation and Transformation:** 
+* Although there are four active digital lines, the digital states are represented as a single unsigned integer. For example, a digital state of `1111`, indicating all lasers are active, is stored as `15` in decimal form within LabVIEW.
+* The `ni_cRIO.py` script on the cockpit side handles the conversion of these states. For instance, if a command turns off the second laser (from `1111` to `1011`), the binary representation `1111` is toggled to `1011`, which corresponds to the decimal value `11`. 
+* The LabVIEW VI is designed to receive and store this decimal value directly, without needing to manage bit toggling itself. 
+
+**Handling the `sendDigitals` Command:** 
+* Upon receipt of the `sendDigitals` command, the `9048_main.vi` initializes two arrays: 
+1. **Transfer Array**: Used to transmit the digital action table to the corresponding FPGA target memory via a dedicated FIFO (First-In, First-Out) queue. 
+2. **Display Array**: Used for visualizing the received digital action table on the front panel under the 'Action Tables & Experiment Logging' section. 
+* The command sequence reads each action encoded as an unsigned long (64 bits) and appends it to the transfer array. 
+* For display purposes, each encoded action is split into two unsigned integers (32 bits each): the timestamp (leading) and the value (following). This encoding method ensures that the digital action table is interpretable both by the system and by operators observing the front panel. 
+
+**Data Transfer and Triggering Mechanism:** 
+* Rather than continuously polling the FIFO for data, the FPGA target VI waits for a boolean flag `Load Actions Digitals` to be set to true. This flag, controlled by the Host VI, signals when data transfer from the cockpit software is complete and the FPGA target should begin reading from the FIFO. 
+* After all data has been read from the FIFO, the FPGA target resets the flag to false. This mechanism not only ensures efficient data handling but also provides the Host VI with real-time status on whether the FPGA target has completed reading actions and is ready to trigger the experiment. 
+
+This implementation strategy enhances the system's responsiveness and efficiency, crucial for operations requiring rapid execution and precise timing.
 
 ## Command 200-206: sendAnalogues
 ![9048__maind3](https://github.com/user-attachments/assets/99acd056-3bf5-4390-a1f2-899248ab4591)
