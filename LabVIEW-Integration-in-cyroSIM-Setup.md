@@ -119,8 +119,46 @@ This delineation between analogue lines ensures that those requiring frequent ad
 ![9048__maind10](https://github.com/user-attachments/assets/c3526dd8-3a96-41e4-99e7-b4716d637000)
 ![9048__maind11](https://github.com/user-attachments/assets/f09f6572-3574-4b35-8399-94d1d9e92442)
 
+The `reInit` and `reInitHost` commands are not currently implemented in our control system due to their non-essential status for our operational needs. We primarily rely on the `reInitFPGA` (Command 304) for reinitializing the FPGA target, which resets various control variables to their default states, ensuring the system operates from a known baseline.
+
+**Understanding the Non-Implementation**:
+
+* **Command 302: `reInit`**: This command would theoretically restart the entire Host VI. If implemented, it should initiate a top-level while loop that controls the main execution. Upon activation, this command should ensure that all nested loops within the Host VI are properly terminated, allowing the outermost while loop to commence a fresh iteration. This complete restart is comprehensive, affecting all components managed by the Host VI.
+
+* **Command 303: `reInitHost`**: This command, if implemented, would be designed to reset only the host-specific settings without affecting the FPGA target. The primary focus would be to reset host-side control variables to their default settings. Care must be taken not to alter any FPGA reference indicators or other sensitive variables that could disrupt the ongoing linkage or communication with the FPGA target. Incorrect handling of such variables might lead to system instability or operational errors.
+
+**Implementation Considerations**:
+
+For both commands, careful planning and implementation are crucial to ensure that they do not inadvertently disrupt other system components or lead to unforeseen issues. Each command requires clear delineation of its scope and impact, particularly in systems where host and FPGA interactions are tightly coupled. The implementation should include:
+
+* **Safety Checks**: To prevent system crashes or data corruption, thorough checks and balances should be incorporated.
+* **Variable Handling**: Special attention must be paid to how variables are reset and ensure that they do not interfere with ongoing processes or states that should remain unchanged.
+* **Loop Management**: Proper management of loop exits and reentries to prevent deadlocks or infinite loops.
+
+Due to these complexities and the sufficient functionality provided by `reInitFPGA`, the decision to omit `reInit` and `reInitHost` was made to streamline system management and maintain stability.
+
 ## Command 304: reInitFPGA
 ![9048__maind12](https://github.com/user-attachments/assets/50235aa9-a5dd-45f8-b553-56c6c9724ac0)
+
+The `reInitFPGA` command is designed to comprehensively reinitialize the FPGA target VI, resetting several key variables to their default states to ensure the system starts from a known good configuration. This command is crucial for maintaining system reliability and recovering from errors or unexpected states during experiments.
+
+**Detailed Variable Resets**:
+
+* **FPGA Tick Reset to True**: This action resets the tick counter within the FPGA to zero, effectively restarting the timing mechanism crucial for synchronized operations.
+* **Flush FIFO**: Executes a flush operation on the FIFO queue, clearing all pending actions and data to prevent carryover from previous operations.
+* **Load Actions Flag to False**: Halts the loading of new actions into the FPGA, ensuring that no new commands are processed until explicitly restarted.
+* **Abort to False**: Resets the abort flag, allowing the target VI to continue execution without interruption.
+* **Set Analogue Flags to False**: Resets flags associated with analogue controls, helping to stabilize input handling after changes.
+* **Trigger Experiment Flag to False**: Ensures that no experiments are inadvertently started until all settings are confirmed and re-enabled.
+* **Status Code to 0**: Resets the system status code to zero, indicating no errors or issues, providing a clear indicator for system health monitoring.
+* **Addr Analogue and Digitals to 0**: Clears all memory addresses associated with action storage, ensuring that old or residual commands are wiped clean.
+* **Num of Actions to 0**: Clears the count of valid remaining actions, preventing any leftover or incomplete sequences from executing.
+
+**Consultation for Further Details**:
+
+For a deeper understanding of how these resets impact the operations and stability of the FPGA target VI, it is recommended to consult the documentation specific to the target VI. This documentation will provide insights into the integral role each variable plays in the operational logic of the system, ensuring that users and technicians can effectively manage and troubleshoot the system as needed.
+
+This command is essential for scenarios requiring a fresh start or recovery from complex errors, ensuring that the FPGA target VI operates consistently and predictably post-reinitialization.
 
 ## Command 405: updateNrReps
 ![9048__maind13](https://github.com/user-attachments/assets/1f057218-c7ee-4c9f-9f6c-e04671d8f765)
