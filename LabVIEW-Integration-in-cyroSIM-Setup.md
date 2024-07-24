@@ -70,6 +70,9 @@ If a malformed JSON string is detected (e.g., incorrect format, missing fields),
 ## Command 100: sendDigitals
 ![9048__maind2](https://github.com/user-attachments/assets/e6beedde-1e84-440e-a8ea-9fb5e19a6450)
 
+Action.ctl
+![image](https://github.com/user-attachments/assets/2e4c28fa-9ed4-4d5a-b5c3-622271303eca)
+
 ## Command 200-206: sendAnalogues
 ![9048__maind3](https://github.com/user-attachments/assets/99acd056-3bf5-4390-a1f2-899248ab4591)
 
