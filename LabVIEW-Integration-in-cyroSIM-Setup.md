@@ -3,6 +3,10 @@ In our cyroSIM setup, the LabVIEW Virtual Instrument (VI) is pivotal in bridging
 
 The LabVIEW VI establishes a dynamic and stable communication link that facilitates data exchange between the cockpit software and the FPGA. This setup allows users to control FPGA analogue outputs through the GUI, ensuring the software remains synchronously updated with the FPGA's operational status, including output values and any error states.
 
+LabVIEW Project View: 
+
+![image](https://github.com/user-attachments/assets/b1fdf8ab-d4f9-4d33-af57-8870cd3a034c)
+
 9048 main Front Panel (Host VI):
 ![image](https://github.com/user-attachments/assets/afdcc74b-06e4-4a67-9c1b-01d3e99800ff)
 
