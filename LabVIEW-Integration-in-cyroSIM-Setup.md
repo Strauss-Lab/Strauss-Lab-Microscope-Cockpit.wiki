@@ -70,11 +70,11 @@ If a malformed JSON string is detected (e.g., incorrect format, missing fields),
 ## Command 100: sendDigitals
 ![9048__maind2](https://github.com/user-attachments/assets/e6beedde-1e84-440e-a8ea-9fb5e19a6450)
 
-Action.ctl
+Action.ctl:
 
 ![image](https://github.com/user-attachments/assets/aa09e2af-ba62-496f-9c2d-75e1bb79b4fe)
 
-The `sendDigitals` command is initiated by the cockpit software to manage the transfer of digital action tables, which coordinate the control of digital outputs such as laser toggles. Each entry in the action table consists of a timestamp and a corresponding value, as previously described. 
+The `sendDigitals` command is initiated by the cockpit software to manage the transfer of digital action tables, which coordinate the control of digital outputs such as laser toggles. Each entry in the action table consists of a timestamp and a corresponding value (see Action.ctl above). 
 
 **Data Representation and Transformation:** 
 * Although there are four active digital lines, the digital states are represented as a single unsigned integer. For example, a digital state of `1111`, indicating all lasers are active, is stored as `15` in decimal form within LabVIEW.
