@@ -154,6 +154,8 @@ The `reInitFPGA` command is designed to comprehensively reinitialize the FPGA ta
 * **Addr Analogue and Digitals to 0**: Clears all memory addresses associated with action storage, ensuring that old or residual commands are wiped clean.
 * **Num of Actions to 0**: Clears the count of valid remaining actions, preventing any leftover or incomplete sequences from executing.
 
+After all these actions are completed, the command will perform a flush FIFO routine by first stopping all FIFO transfers and then setting the flush FIFO flag to true. This triggers the cleanup of any residual data in the FIFO on the target VI side.
+
 **Consultation for Further Details**:
 
 For a deeper understanding of how these resets impact the operations and stability of the FPGA target VI, it is recommended to consult the documentation specific to the target VI. This documentation will provide insights into the integral role each variable plays in the operational logic of the system, ensuring that users and technicians can effectively manage and troubleshoot the system as needed.
