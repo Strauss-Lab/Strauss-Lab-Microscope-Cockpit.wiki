@@ -5,7 +5,8 @@ The LabVIEW VI establishes a dynamic and stable communication link that facilita
 
 LabVIEW Project View: 
 
-![image](https://github.com/user-attachments/assets/b1fdf8ab-d4f9-4d33-af57-8870cd3a034c)
+![image](https://github.com/user-attachments/assets/b1fdf8ab-d4f9-4d33-af57-8870cd3a034c) 
+![image_comment](https://github.com/user-attachments/assets/0b4b1a12-1039-4f96-a00b-d1c8e9955728)
 
 9048 main Front Panel (Host VI):
 ![image](https://github.com/user-attachments/assets/afdcc74b-06e4-4a67-9c1b-01d3e99800ff)
