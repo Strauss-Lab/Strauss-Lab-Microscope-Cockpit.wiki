@@ -102,6 +102,16 @@ This implementation strategy enhances the system's responsiveness and efficiency
 ## Command 200-206: sendAnalogues
 ![9048__maind3](https://github.com/user-attachments/assets/99acd056-3bf5-4390-a1f2-899248ab4591)
 
+![9048__maind6](https://github.com/user-attachments/assets/6e1dbe4b-83ae-419e-9403-88f3809cdd79)
+
+The `sendAnalogues` command set mirrors the functionality of the `sendDigitals` command but is tailored for analogue lines 0-2. Each of these lines possesses its own dedicated FIFO (First-In, First-Out) queue and a corresponding load action flag, facilitating independent control and data handling for each line.
+
+**Special Handling for Analogue Lines 3-6:**
+* Unlike lines 0-2, analogue lines 3-6 do not utilize individual FIFOs or load action flags. These lines are specifically used to set the power levels for lasers at the outset of an experiment.
+* The process for these lines is streamlined to enhance efficiency; the encoded actions are simply parsed, and the values are directly set on the respective lines without additional queuing or flagging mechanisms.
+
+This delineation between analogue lines ensures that those requiring frequent adjustments (lines 0-2) receive rapid and responsive handling through their own queues, while the power settings for lasers (lines 3-6), which typically remain constant throughout an experiment, are set more straightforwardly without the overhead of queuing mechanisms.
+
 ## Command 301: abort
 ![9048__maind9](https://github.com/user-attachments/assets/de751c8d-c9ef-4771-a075-0c1a3d41dc9e)
 
