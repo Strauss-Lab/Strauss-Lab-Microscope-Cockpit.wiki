@@ -51,6 +51,7 @@ The NI cRIO 9048 is configured to receive its IP address through an Ethernet con
 The `9048_main.vi` continuously polls the state of each line, transmitting this data back to the cockpit software via UDP. This ensures the GUI reflects the real-time status of each component accurately. The analogue modules are controlled through the FPGA target VI, which utilizes a suite of subVIs for direct voltage controls and predefined voltage settings. These components work together to ensure that the system's operations are both reliable and highly responsive to user inputs. The following sections aim to explain what each loop and section does, in a fairly detailed fashion.
 
 ## TCP Communication: Receiving and Acknowledging Commands 
+![9048__main_TCP_loop](https://github.com/user-attachments/assets/92859c05-9e60-4798-a075-b75d50be0c8c)
 
 A TCP connection is established within a dedicated TCP loop. The process begins by creating a TCP listener which awaits incoming connections on a specific 'send port'. This 'send port' must match the configuration specified in `depot.conf` to ensure consistency across the network communication setup. The listener remains active, reading from the socket until it detects a CRLF (Carriage Return Line Feed), indicating the end of a command message. Commands are transmitted as JSON strings from the cockpit software. These strings are then unflattened and decoded to parse out three critical fields: 
 * **Command**: Specifies the operation to be executed. 
@@ -67,24 +68,37 @@ If a malformed JSON string is detected (e.g., incorrect format, missing fields),
 * **Exit the Listening Loop**: Concluding that the connection has likely been aborted by the cockpit software, the system will cease current operations and revert to a state ready to accept a new connection. 
 
 ### Command 100: sendDigitals
+![9048__maind2](https://github.com/user-attachments/assets/e6beedde-1e84-440e-a8ea-9fb5e19a6450)
 
 ### Command 200-206: sendAnalogues
+![9048__maind3](https://github.com/user-attachments/assets/99acd056-3bf5-4390-a1f2-899248ab4591)
 
 ### Command 301: abort
+![9048__maind9](https://github.com/user-attachments/assets/de751c8d-c9ef-4771-a075-0c1a3d41dc9e)
 
 ### Command 302-303: reInit and reInitHost
+![9048__maind10](https://github.com/user-attachments/assets/c3526dd8-3a96-41e4-99e7-b4716d637000)
+![9048__maind11](https://github.com/user-attachments/assets/f09f6572-3574-4b35-8399-94d1d9e92442)
 
 ### Command 304: reInitFPGA
+![9048__maind12](https://github.com/user-attachments/assets/50235aa9-a5dd-45f8-b553-56c6c9724ac0)
 
 ### Command 405: updateNrReps
+![9048__maind13](https://github.com/user-attachments/assets/1f057218-c7ee-4c9f-9f6c-e04671d8f765)
 
 ### Command 406: sendStartStopIndexes
+![9048__maind14](https://github.com/user-attachments/assets/c23a1631-5641-4d14-b756-28e8ea0a7a94)
 
 ### Command 407: initProfile
+![9048__maind15](https://github.com/user-attachments/assets/a9346c3c-58d9-4ee3-bbdf-e9a9ed8495b1)
 
 ### Command 408: triggerExperiment
+![9048__maind16](https://github.com/user-attachments/assets/f2454ea7-12df-46b1-9712-b0f186f75cc0)
 
 ### Command 409: flushFIFOs
+![9048__maind17](https://github.com/user-attachments/assets/a3d6b632-4a19-45a4-bd2f-ef335109c247)
 
 ### Command 410-411: writeDigitals and writeAnalogue
+![9048__maind18](https://github.com/user-attachments/assets/3e0b60c9-aa27-4541-a8fc-7a1b74424059)
+![9048__maind19](https://github.com/user-attachments/assets/e94d17b6-b6dd-42fe-a7b8-eda70efe2a03)
 
