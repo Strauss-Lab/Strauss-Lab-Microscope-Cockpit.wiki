@@ -1,5 +1,5 @@
 # Overview
-In our cyroSIM setup, the LabVIEW Virtual Instrument (VI) is pivotal in bridging communication between the Microscope Cockpit GUI and the hardware components. Specifically, it interacts with the NI cRIO 9048 FPGA module chassis that holds two analogue I/O modules. These modules are essential for controlling the fiber optic components critical for microscopic imaging and manipulation.
+In our CryoSIM setup, the LabVIEW Virtual Instrument (VI) is pivotal in bridging communication between the Microscope Cockpit GUI and the hardware components. Specifically, it interacts with the NI cRIO 9048 FPGA module chassis that holds two analogue I/O modules. These modules are essential for controlling the fiber optic components critical for microscopic imaging and manipulation.
 
 The LabVIEW VI establishes a dynamic and stable communication link that facilitates data exchange between the cockpit software and the FPGA. This setup allows users to control FPGA analogue outputs through the GUI, ensuring the software remains synchronously updated with the FPGA's operational status, including output values and any error states.
 
